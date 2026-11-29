@@ -1,0 +1,13 @@
+cnn:
+  csv_path: "/ca26/comp_astro_26_grouPOD18/src/daneel/detection/Assignment2/tess_data.csv"
+  conv_filters: [64, 128, 256]
+  kernel_sizes: [3, 3, 3]
+  dense_units: [512, 256, 128]
+  conv_dropout: 0.3
+  gap_dropout: 0.4
+  dense_dropout: 0.2
+  focal_gamma: 2.5
+  focal_alpha: 0.75
+  learning_rate: 0.0005
+  random_state: 42
+  output_dir: "."

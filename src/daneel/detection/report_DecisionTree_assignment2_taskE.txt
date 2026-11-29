@@ -6,13 +6,10 @@ Hyperparameters:
   min_samples_leaf = 20
   random_state = 42
 
-Data split: identical to Task D (test_size=0.2, stratified, random_state=42,
-balanced augmentation on training set only)
-
 Confusion Matrix 
 
-[[37.  13.2]
- [ 3.7 46. ]]
+37.  13.2
+3.7 46.
 
 Classification report (optimal threshold):
               precision    recall  f1-score   support

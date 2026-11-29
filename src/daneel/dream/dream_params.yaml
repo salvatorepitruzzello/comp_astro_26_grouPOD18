@@ -1,0 +1,10 @@
+dream:
+  data_path: "/ca26/comp_astro_26_grouPOD18/src/daneel/detection/Assignment2/tess_data.csv"
+  img_size: 44
+  latent_dim: 100
+  epochs: 150
+  batch_size: 32
+  learning_rate: 0.0002
+  n_samples: 4
+  random_state: 42
+  output_dir: "dream_results"

@@ -1,8 +1,10 @@
 import argparse
 from datetime import datetime, timezone
 
+from daneel.detection import CNNDetector
 from daneel.detection import TransitModel, RandomForestDetector
 from daneel.parameters import Parameters
+from daneel.dream import DreamGAN
 
 
 def main():
@@ -19,15 +21,9 @@ def main():
 
     actions = parser.add_mutually_exclusive_group(required=True)
     actions.add_argument("-t", "--transit", action="store_true", help="Plot a transit light curve")
-    actions.add_argument(
-    "-d",
-    "--detection",
-    dest="detection",
-    type=str,
-    choices=["rf", "cnn"],
-    help="Run exoplanet detection (e.g. rf, cnn)",
-)
-
+    actions.add_argument("-d", "--detection", dest="detection", type=str, choices=["rf", "cnn"], help="Run exoplanet detection (e.g. rf, cnn)",
+    )
+    actions.add_argument("--dream", action="store_true", help="Train a GAN to generate synthetic transit light curves")
     #actions.add_argument("-d", "--detect", action="store_true", help="Run exoplanet detection")
     actions.add_argument("-a", "--atmosphere", action="store_true", help="Run atmospheric characterisation")
     parser.add_argument("-o", "--output", default="lc.png", help="Output image for --transit")
@@ -46,10 +42,18 @@ def main():
         if args.detection == "rf":
             rf_detector = RandomForestDetector(input_pars["rf"])
             rf_detector.run()
+        elif args.detection == "cnn":
+            cnn_detector = CNNDetector(input_pars["cnn"])
+            cnn_detector.run()
         else:
             parser.error(f"detection method '{args.detection}' is not implemented yet")
+         
     #elif args.detect:
         #parser.error("detection is not implemented yet; use --transit")
+        
+    elif args.dream:
+        dreamer = DreamGAN(input_pars["dream"])
+        dreamer.run()
     elif args.atmosphere:
         parser.error("atmospheric characterisation is not implemented yet; use --transit")
 

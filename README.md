@@ -90,6 +90,20 @@ The YAML file sets the dataset path, train/test split and classifier
 hyperparameters. Statistics are printed and written to
 the `output_dir` path.
 
+### CNN detection
+
+Run 1D CNN transit classification on TESS data:
+
+```bash
+daneel -i cnn_params.yaml -d cnn
+
+### Synthetic transit generation (`--dream`)
+
+Train a PyTorch GAN (`daneel.dream`) on TESS transit light curves to generate synthetic light curves:
+
+```bash
+daneel -i dream_params.yaml --dream
+
 ### Running daneel outside the repository
 
 Since `daneel` is installed as a package, it can be run from any directory.

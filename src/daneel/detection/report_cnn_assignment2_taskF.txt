@@ -1,0 +1,118 @@
+TASK F - CNN configurations
+======================================================================
+Configuration 1 (original)
+
+changed parameters = none
+
+kernel_size = 3
+conv_dropout = 0.3
+dense_units = (512, 256, 128)
+dense_dropout = 0.2
+learning_rate = 0.0005
+alpha = 0.75
+gamma = 2.5
+total params = 421,249
+threshold = 0.2230
+AUC = 0.9024
+
+Confusion Matrix (%)
+
+42.9 7.4
+5.3 44.4
+
+              precision    recall  f1-score   support
+
+  Non-Planet     0.8901    0.8526    0.8710        95
+      Planet     0.8571    0.8936    0.8750        94
+
+    accuracy                         0.8730       189
+   macro avg     0.8736    0.8731    0.8730       189
+weighted avg     0.8737    0.8730    0.8730       189
+
+======================================================================
+Configuration 2 (one dense head)
+
+changed parameters: dense_units = (128,), dense_dropout = 0.3
+
+kernel_size = 3
+conv_dropout = 0.3
+dense_units = (128,)
+dense_dropout = 0.3
+learning_rate = 0.0005
+alpha = 0.75
+gamma = 2.5
+total params = 158,337
+AUC = 0.891
+
+Confusion Matrix (%)
+
+42.3 7.9
+8.5 41.3
+
+              precision    recall  f1-score   support
+
+  Non-Planet     0.8333    0.8421    0.8377        95
+      Planet     0.8387    0.8298    0.8342        94
+
+    accuracy                         0.8360       189
+   macro avg     0.8360    0.8359    0.8360       189
+weighted avg     0.8360    0.8360    0.8360       189
+
+======================================================================
+Configuration 3 (kernels resized)
+
+changed parameters = kernel_size = (7, 5, 3), gamma = 2.0, alpha = 0.85
+
+kernel_size = 7, 5, 3
+conv_dropout = 0.3
+dense_units = (512, 256, 128)
+dense_dropout = 0.2
+learning_rate = 0.0005
+alpha = 0.85
+gamma = 2.0
+total params = 437,889
+threshold = 0.5979
+AUC = 0.8973
+
+Confusion Matrix (%)
+
+42.3 7.9
+4.8 45.0
+
+              precision    recall  f1-score   support
+
+  Non-Planet     0.8989    0.8421    0.8696        95
+      Planet     0.8500    0.9043    0.8763        94
+
+    accuracy                         0.8730       189
+   macro avg     0.8744    0.8732    0.8729       189
+weighted avg     0.8746    0.8730    0.8729       189
+======================================================================
+Configuration 4 (kernels resized + one dense head)
+
+changed parameters = kernel_size = (7, 5, 3), dense_units = (128,), dense_dropout = 0.3, gamma = 2.0, alpha = 0.85
+
+kernel_size = 7, 5, 3
+conv_dropout = 0.3
+dense_units = (128,)
+dense_dropout = 0.3
+learning_rate = 0.0005
+alpha = 0.85
+gamma = 2.0
+total params = 174,977
+threshold = 0.6664
+AUC = 0.8926
+
+Confusion Matrix (%)
+
+43.4 6.9
+5.3 44.4
+
+              precision    recall  f1-score   support
+
+  Non-Planet     0.8913    0.8632    0.8770        95
+      Planet     0.8660    0.8936    0.8796        94
+
+    accuracy                         0.8783       189
+   macro avg     0.8786    0.8784    0.8783       189
+weighted avg     0.8787    0.8783    0.8783       189

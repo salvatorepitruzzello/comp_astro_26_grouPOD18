@@ -86,8 +86,8 @@ Run transit classification on TESS data:
 daneel -i rf_params.yaml -d rf
 ```
 
-The YAML file sets the dataset path, train/test split and classifier
-hyperparameters. Statistics are printed and written to
+The YAML file sets the dataset path, classifier
+hyperparameters and output directory. Statistics are printed and written into
 the `output_dir` path.
 
 ### CNN detection
@@ -96,6 +96,7 @@ Run 1D CNN transit classification on TESS data:
 
 ```bash
 daneel -i cnn_params.yaml -d cnn
+```
 
 ### Synthetic transit generation (`--dream`)
 
@@ -103,6 +104,7 @@ Train a PyTorch GAN (`daneel.dream`) on TESS transit light curves to generate sy
 
 ```bash
 daneel -i dream_params.yaml --dream
+```
 
 ### Running daneel outside the repository
 

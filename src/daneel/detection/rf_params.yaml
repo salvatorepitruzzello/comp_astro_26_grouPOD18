@@ -1,6 +1,0 @@
-rf:
-  csv_path: "/ca26/comp_astro_26_grouPOD18/src/daneel/detection/Assignment2/tess_data.csv"
-  n_estimators: 500
-  max_depth: 9
-  random_state: 42
-  output_dir: "."

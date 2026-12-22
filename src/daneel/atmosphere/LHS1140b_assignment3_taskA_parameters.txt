@@ -1,0 +1,14 @@
+Planet radius [R_Jup]: 0.1543
+Planet mass [M_Jup]: 0.0176
+Star temperature [K]: 3096.0
+Star radius [R_Sun]: 0.2159
+Temperature profile: Isothermal (T = 230.0 K)
+Atmosphere pressure range [Pa]: 1e0 - 1e6 (nlayers = 30)
+Fill gases: H2, He (ratio = 0.172)
+Active gases (VMR):
+  H2O: 1.767017e-06
+  CH4: 5.061577e-03
+  CO2: 2.465833e-04
+  CO: 3.907967e-05
+Contributions: Absorption, CIA (H2-H2, H2-He), Rayleigh
+Uncertainty: 1e-5 (10 ppm)

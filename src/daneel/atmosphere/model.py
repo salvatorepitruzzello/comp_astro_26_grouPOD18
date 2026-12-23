@@ -49,7 +49,6 @@ class AtmosphereModel:
             radius=float(p["star_radius"]),
         )
 
-        
         chemistry = TaurexChemistry(fill_gases=fill_gases, ratio=he_h2_ratio)
         for gas, vmr in p["active_gases"].items():
             chemistry.addGas(ConstantGas(gas, mix_ratio=float(vmr)))
@@ -80,15 +79,13 @@ class AtmosphereModel:
         depth = rprs[order]
         err = np.full_like(depth, uncertainty)
 
-        #saved files
-
+        # saved files
         output_dir = p.get("output_dir", ".")
         os.makedirs(output_dir, exist_ok=True)
         prefix = p.get("output_prefix", "Assignment3_taskE")
 
         spectrum_file = os.path.join(output_dir, f"{prefix}_spectrum.dat")
         plot_file = os.path.join(output_dir, f"{prefix}_spectrum.png")
-        params_file = os.path.join(output_dir, f"{prefix}_parameters.txt")
 
         np.savetxt(
             spectrum_file,
@@ -107,20 +104,3 @@ class AtmosphereModel:
         plt.tight_layout()
         plt.savefig(plot_file, dpi=150)
         plt.close()
-
-        with open(params_file, "w") as f:
-            f.write(f"Planet: {planet_name}\n")
-            f.write(f"Planet radius [R_Jup]: {float(p['planet_radius'])}\n")
-            f.write(f"Planet mass [M_Jup]: {float(p['planet_mass'])}\n")
-            f.write(f"Star temperature [K]: {float(p['star_temperature'])}\n")
-            f.write(f"Star radius [R_Sun]: {float(p['star_radius'])}\n")
-            f.write(f"Temperature profile: Isothermal (T = {float(p['temperature'])} K)\n")
-            f.write(f"Atmosphere pressure range [Pa]: {p_min:.1e} - {p_max:.1e} (nlayers = {nlayers})\n")
-            f.write(f"Fill gases: {', '.join(fill_gases)} (ratio = {he_h2_ratio})\n")
-            f.write("Active gases (VMR):\n")
-            for i, gas in enumerate(tm.chemistry.activeGases):
-                vmr = tm.chemistry.activeGasMixProfile[i][0]
-                f.write(f"  {gas}: {vmr:.6e}\n")
-            f.write(f"Contributions: Absorption, CIA ({', '.join(cia_pairs)}), Rayleigh\n")
-            f.write(f"Uncertainty: {uncertainty:.1e} ({uncertainty * 1e6:.1f} ppm)\n")
-            f.write(f"Spectrum points: {len(wl)} ({wl.min():.3f} - {wl.max():.3f} um)\n")

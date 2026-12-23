@@ -111,7 +111,7 @@ daneel -i dream_params.yaml --dream
 Generate a synthetic transmission spectrum using TauREx 3:
 
 ```bash
-daneel -i examples/atmosphere_model.yaml -a model
+daneel -i atmosphere_model.yaml -a model
 ```
 
 ### Atmospheric retrieval (TauREx 3 + MultiNest)
@@ -119,7 +119,7 @@ daneel -i examples/atmosphere_model.yaml -a model
 Run a transmission spectrum retrieval using a YAML configuration file:
 
 ```bash
-daneel -i parameters_retrieve_toi270d.yaml -a retrieve
+daneel -i parameters_retrieve.yaml -a retrieve
 ```
 
 ### Running daneel outside the repository

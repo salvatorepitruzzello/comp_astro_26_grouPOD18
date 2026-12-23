@@ -1,0 +1,23 @@
+atmosphere:
+  planet_name: "LHS 1140 b"
+  xsec_path: "/home/annvariant/Scrivania/comp_astro_26_grouPOD18/src/daneel/atmosphere/Assignment3/xsecs"
+  cia_path: "/home/annvariant/Scrivania/comp_astro_26_grouPOD18/src/daneel/atmosphere/Assignment3/cia/hitran"
+  planet_radius: 0.1543
+  planet_mass: 0.0176
+  star_temperature: 3096.0
+  star_radius: 0.2159
+  temperature: 230.0
+  atm_min_pressure: 1.0
+  atm_max_pressure: 1.0e+6
+  nlayers: 30
+  fill_gases: ["H2", "He"]
+  he_h2_ratio: 0.172
+  active_gases:
+    H2O: 1.767017e-6
+    CH4: 5.061577e-3
+    CO2: 2.465833e-4
+    CO: 3.907967e-5
+  cia_pairs: ["H2-H2", "H2-He"]
+  uncertainty: 1.0e-5
+  output_dir: "."
+  output_prefix: "LHS1140b_assignment3_taskE"

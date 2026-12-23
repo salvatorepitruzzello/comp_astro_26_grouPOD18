@@ -106,6 +106,14 @@ Train a PyTorch GAN (`daneel.dream`) on TESS transit light curves to generate sy
 daneel -i dream_params.yaml --dream
 ```
 
+### Atmospheric forward model (`-a model`)
+
+Generate a synthetic transmission spectrum using TauREx 3:
+
+```bash
+daneel -i examples/atmosphere_model.yaml -a model
+```
+
 ### Running daneel outside the repository
 
 Since `daneel` is installed as a package, it can be run from any directory.

@@ -5,6 +5,9 @@ from daneel.detection import CNNDetector
 from daneel.detection import TransitModel, RandomForestDetector
 from daneel.parameters import Parameters
 from daneel.dream import DreamGAN
+from daneel.atmosphere import AtmosphereModel
+import os
+from daneel.atmosphere import Retrieval
 
 
 def main():
@@ -25,7 +28,8 @@ def main():
     )
     actions.add_argument("--dream", action="store_true", help="Train a GAN to generate synthetic transit light curves")
     #actions.add_argument("-d", "--detect", action="store_true", help="Run exoplanet detection")
-    actions.add_argument("-a", "--atmosphere", action="store_true", help="Run atmospheric characterisation")
+    #actions.add_argument("-a", "--atmosphere", action="store_true", help="Run atmospheric characterisation")
+    actions.add_argument("-a", "--atmosphere", choices=["model", "retrieve"], help="Run atmospheric modelling or retrieval")
     parser.add_argument("-o", "--output", default="lc.png", help="Output image for --transit")
 
     args = parser.parse_args()
@@ -54,8 +58,17 @@ def main():
     elif args.dream:
         dreamer = DreamGAN(input_pars["dream"])
         dreamer.run()
+    #elif args.atmosphere:
+    #    parser.error("atmospheric characterisation is not implemented yet; use --transit")
+
     elif args.atmosphere:
-        parser.error("atmospheric characterisation is not implemented yet; use --transit")
+        if args.atmosphere == "model":
+            atm = AtmosphereModel(input_pars["atmosphere"])
+            atm.run()
+        elif args.atmosphere == "retrieve":
+            base_dir = os.path.dirname(os.path.abspath(args.input_file))
+            ret = Retrieval(input_pars["atmosphere"], base_dir=base_dir)
+            ret.run()
 
     finish = datetime.now(timezone.utc)
     print(f"Daneel completed in {(finish - start).total_seconds():.2f}s")

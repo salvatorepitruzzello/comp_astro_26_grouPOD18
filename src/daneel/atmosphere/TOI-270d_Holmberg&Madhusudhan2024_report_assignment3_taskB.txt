@@ -17,7 +17,7 @@ T_10mbar = 282 (+109 / -90) K [NIRSpec only] | 305 (+101 / -93) K [Canonical]
 
 --- MOLECULES USED (log10 VMR, NIRSpec only) ---
 
-H2O : < -1.99  (median -4.80 +2.09)
+H2O : < -1.99  (median -4.80 +2.09 / -4.21)
 CH4 : -2.42 (+0.40 / -0.53)
 CO2 : -1.93 (+0.49 / -0.77)
 CO  : < -1.63  (median -4.96 +2.49 / -4.20)
